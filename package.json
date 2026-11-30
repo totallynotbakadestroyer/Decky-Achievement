@@ -1,6 +1,6 @@
 {
   "name": "Decky-Achievement",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "An achievement manager for the Steam Deck",
   "type": "module",
   "scripts": {

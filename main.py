@@ -1,5 +1,4 @@
 import ctypes, os, time, logging, sys, multiprocessing, decky
-from multiprocessing import Process, Queue
 
 class SteamUserStatsPtr(ctypes.c_void_p):
     pass
@@ -91,8 +90,9 @@ class Plugin:
 
     def _run_in_process(self, appid: int, action: str, api_name: str = None):
         decky.logger.info(f"Running in process: {appid} {action} {api_name}")
-        queue = Queue()
-        p = Process(target=self._execute_steam_task, args=(queue, appid, action, api_name))
+        ctx = multiprocessing.get_context("fork")
+        queue = ctx.Queue()
+        p = ctx.Process(target=self._execute_steam_task, args=(queue, appid, action, api_name))
         p.start()
         res = queue.get()
         p.join()
